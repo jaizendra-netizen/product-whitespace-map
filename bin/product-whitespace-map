@@ -1,0 +1,18 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/product_whitespace_map'
+
+if ARGV.empty? || ARGV.include?('-h') || ARGV.include?('--help')
+  warn "usage: product-whitespace-map owned.csv [--focus PRODUCT]\n" \
+       "CSV columns: account, product. More: https://www.onegtmlab.dev/tool-directory/crm/salesforce"
+  exit 2
+end
+
+begin
+  path, focus = ProductWhitespaceMap.parse_args(ARGV)
+  data = ProductWhitespaceMap.from_csv(File.read(path))
+  print ProductWhitespaceMap.render(ProductWhitespaceMap.analyze(data, focus: focus))
+rescue ArgumentError, Errno::ENOENT, Errno::EISDIR, CSV::MalformedCSVError => e
+  abort "error: #{e.message}"
+end

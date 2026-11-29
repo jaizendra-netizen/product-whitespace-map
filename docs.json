@@ -1,0 +1,10 @@
+{
+  "name": "product-whitespace-map",
+  "description": "Ruby CLI and library: which accounts own which products in your list, and the gaps between them, from an account and product CSV, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
